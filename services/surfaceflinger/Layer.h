@@ -121,7 +121,7 @@ public:
         int32_t sequence; // changes when visible regions can change
         bool modified;
         // Crop is expressed in layer space coordinate.
-        Rect crop;
+        FloatRect crop;
         LayerMetadata metadata;
         // If non-null, a Surface this Surface's Z-order is interpreted relative to.
         wp<Layer> zOrderRelativeOf;
@@ -268,7 +268,7 @@ public:
     // space for top-level layers.
     bool setPosition(float x, float y);
     // Buffer space
-    bool setCrop(const Rect& crop);
+    bool setCrop(const FloatRect& crop);
 
     // TODO(b/38182121): Could we eliminate the various latching modes by
     // using the layer hierarchy?
@@ -418,7 +418,7 @@ public:
     Region getActiveTransparentRegion(const Layer::State& s) const {
         return s.transparentRegionHint;
     }
-    Rect getCrop(const Layer::State& s) const { return s.crop; }
+    Rect getCrop(const Layer::State& s) const { return Rect(s.crop); }
     bool needsFiltering(const DisplayDevice*) const;
 
     // True if this layer requires filtering

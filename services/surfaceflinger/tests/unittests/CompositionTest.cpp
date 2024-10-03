@@ -469,7 +469,7 @@ struct BaseLayerProperties {
                                                                  GraphicBuffer::USAGE_HW_TEXTURE);
 
         auto& layerDrawingState = test->mFlinger.mutableLayerDrawingState(layer);
-        layerDrawingState.crop = Rect(0, 0, LayerProperties::HEIGHT, LayerProperties::WIDTH);
+        layerDrawingState.crop = FloatRect(0, 0, LayerProperties::HEIGHT, LayerProperties::WIDTH);
         layerDrawingState.buffer = buffer;
         layerDrawingState.acquireFence = Fence::NO_FENCE;
         layerDrawingState.dataspace = ui::Dataspace::UNKNOWN;
@@ -672,7 +672,7 @@ struct SidebandLayerProperties : public BaseLayerProperties<SidebandLayerPropert
         test->mFlinger.setLayerSidebandStream(layer, stream);
         auto& layerDrawingState = test->mFlinger.mutableLayerDrawingState(layer);
         layerDrawingState.crop =
-                Rect(0, 0, SidebandLayerProperties::HEIGHT, SidebandLayerProperties::WIDTH);
+                FloatRect(0, 0, SidebandLayerProperties::HEIGHT, SidebandLayerProperties::WIDTH);
     }
 
     static void setupHwcSetSourceCropBufferCallExpectations(CompositionTest* test) {
@@ -838,7 +838,7 @@ struct EffectLayerVariant : public BaseLayerVariant<LayerProperties> {
         });
 
         auto& layerDrawingState = test->mFlinger.mutableLayerDrawingState(layer);
-        layerDrawingState.crop = Rect(0, 0, LayerProperties::HEIGHT, LayerProperties::WIDTH);
+        layerDrawingState.crop = FloatRect(0, 0, LayerProperties::HEIGHT, LayerProperties::WIDTH);
         return layer;
     }
 

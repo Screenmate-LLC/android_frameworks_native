@@ -161,7 +161,7 @@ Layer::Layer(const surfaceflinger::LayerCreationArgs& args)
     if (args.flags & ISurfaceComposerClient::eSkipScreenshot)
         layerFlags |= layer_state_t::eLayerSkipScreenshot;
     mDrawingState.flags = layerFlags;
-    mDrawingState.crop.makeInvalid();
+    mDrawingState.crop = {0, 0, -1, -1};
     mDrawingState.z = 0;
     mDrawingState.color.a = 1.0f;
     mDrawingState.layerStack = ui::DEFAULT_LAYER_STACK;
@@ -540,7 +540,7 @@ void Layer::computeBounds(FloatRect parentBounds, ui::Transform parentTransform,
 
 Rect Layer::getCroppedBufferSize(const State& s) const {
     Rect size = getBufferSize(s);
-    Rect crop = getCrop(s);
+    Rect crop = Rect(getCrop(s));
     if (!crop.isEmpty() && size.isValid()) {
         size.intersect(crop, &size);
     } else if (!crop.isEmpty()) {
@@ -601,7 +601,7 @@ void Layer::prepareGeometryCompositionState() {
     // Please keep in sync with LayerSnapshotBuilder
     snapshot->geomBufferSize = getBufferSize(drawingState);
     snapshot->geomContentCrop = getBufferCrop();
-    snapshot->geomCrop = getCrop(drawingState);
+    snapshot->geomCrop = getCrop(drawingState).toFloatRect();
     snapshot->geomBufferTransform = getBufferTransform();
     snapshot->geomBufferUsesDisplayInverseTransform = getTransformToDisplayInverse();
     snapshot->geomUsesSourceCrop = usesSourceCrop();
@@ -1086,7 +1086,7 @@ bool Layer::setFlags(uint32_t flags, uint32_t mask) {
     return true;
 }
 
-bool Layer::setCrop(const Rect& crop) {
+bool Layer::setCrop(const FloatRect& crop) {
     if (mDrawingState.crop == crop) return false;
     mDrawingState.sequence++;
     mDrawingState.crop = crop;
@@ -1605,7 +1605,7 @@ gui::LayerDebugInfo Layer::getLayerDebugInfo(const DisplayDevice* display) const
     info.mX = ds.transform.tx();
     info.mY = ds.transform.ty();
     info.mZ = ds.z;
-    info.mCrop = ds.crop;
+    info.mCrop = Rect(ds.crop);
     info.mColor = ds.color;
     info.mFlags = ds.flags;
     info.mPixelFormat = getPixelFormat();
@@ -2348,7 +2348,7 @@ void Layer::writeToProtoCommonState(perfetto::protos::LayerProto* layerInfo,
         return layerInfo->mutable_requested_position();
     });
 
-    LayerProtoHelper::writeToProto(state.crop, [&]() { return layerInfo->mutable_crop(); });
+    LayerProtoHelper::writeToProto(Rect(state.crop), [&]() { return layerInfo->mutable_crop(); });
 
     layerInfo->set_is_opaque(isOpaque(state));
 
