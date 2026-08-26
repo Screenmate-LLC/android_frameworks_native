@@ -7227,7 +7227,7 @@ status_t SurfaceFlinger::onTransact(uint32_t code, const Parcel& data, Parcel* r
             // Is device color managed?
             case 1030: {
                 // ColorDisplayManager stil calls this
-                reply->writeBool(true);
+                reply->writeBool(false);
                 return NO_ERROR;
             }
             // Override default composition data space
