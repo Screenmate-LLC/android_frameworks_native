@@ -26,6 +26,7 @@ rust_library {
     },
     apex_available: [
         "//apex_available:platform",
+        "co.screenmate.sdk.can",
         "com.android.compos",
         "com.android.rkpd",
         "com.android.uwb",
@@ -78,6 +79,7 @@ rust_library {
     },
     apex_available: [
         "//apex_available:platform",
+        "co.screenmate.sdk.can",
         "com.android.compos",
         "com.android.rkpd",
         "com.android.uwb",
@@ -117,6 +119,7 @@ rust_bindgen {
     },
     apex_available: [
         "//apex_available:platform",
+        "co.screenmate.sdk.can",
         "com.android.compos",
         "com.android.rkpd",
         "com.android.uwb",
